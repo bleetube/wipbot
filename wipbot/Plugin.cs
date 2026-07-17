@@ -276,7 +276,9 @@ namespace wipbot
         Plugin.Log.Info("Failed to initialize chat");
       }
       Harmony harmony = new("Catse.BeatSaber.wipbot");
-      harmony.PatchAll(System.Reflection.Assembly.GetExecutingAssembly());
+      // Only scan the annotated patch type so optional chat backends do not
+      // need to be loadable when another backend is being used.
+      harmony.PatchAll(typeof(patches));
       SongCore.Loader.OnLevelPacksRefreshed += OnLevelsRefreshed;
     }
 
